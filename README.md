@@ -1,75 +1,74 @@
-# React + TypeScript + Vite
+# 📋 Agile Kanban Board with Drag and Drop
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A high-performance, client-first Kanban board application built with **React**, **TypeScript**, **@hello-pangea/dnd**, and **Tailwind CSS v4**.
 
-Currently, two official plugins are available:
+🔗 **Live Demo:** [kanban-board-dnd-zeta.vercel.app](https://kanban-board-dnd-zeta.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ❓ Frequently Asked Questions
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### What is this?
+This is an agile task management board that enables seamless task and column reordering using fluid drag-and-drop interactions. It features card priority indicators, quick list creation, task search filtering, and interactive navigation menus.
 
-## Expanding the ESLint configuration
+### From what inspiration was this created?
+The visual aesthetic and user experience are inspired by **Trello’s** iconic corporate blue interface, designed for clean, distraction-free productivity in agile software engineering workflows.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Why a local-first architecture (Why not a full-stack database/login server)?
+This project is intentionally designed **local-first and serverless**:
+* **Zero Registration / Privacy First**: Requires no login, accounts, or cloud database tracking.
+* **JSON Checkpoints**: State persists automatically in `localStorage`. You can export your board to a `.json` backup file and import it on any device to resume your work instantly.
+* **Instant Performance**: Zero network latency or server downtime during task dragging and reordering.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### For what use cases is this built?
+* **Developers & Sprint Planners**: Rapid local task tracking during development sprints.
+* **Individual Project Tracking**: Organizing backlogs, bug reports, and features offline.
+* **Portable Task Checkpoints**: Transferring sprint setups between different workspaces or devices via simple `.json` checkpoints.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## ✨ Features
 
-```
+* 🔄 **Drag and Drop**: Reorder columns and tasks within or across lists using `@hello-pangea/dnd`.
+* 🔍 **Real-time Task Search**: Filter tasks instantly across card titles, descriptions, and tags.
+* 🏷️ **Task Priorities & Tags**: Categorize tasks with visual tags and `Low`, `Medium`, `High`, or `Urgent` priority badges.
+* 💾 **JSON Backup & Import**: Download your board state as a `.json` file and restore checkpoints on any machine.
+* 🔄 **One-click Template Reset**: Reset your workspace to the default agile sprint template at any time.
+* 🎨 **Corporate Blue Theme**: Sleek Trello-inspired palette built with Tailwind CSS v4 design tokens.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🛠️ Tech Stack
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+* **Framework**: React 19 + TypeScript + Vite
+* **Drag-and-Drop**: `@hello-pangea/dnd`
+* **Styling**: Tailwind CSS v4 + `clsx` + `tailwind-merge`
+* **Icons**: `lucide-react`
+* **Deployment**: Vercel
 
-```
+---
+
+## 🚀 Local Development
+
+1. **Clone repository**:
+   ```bash
+   git clone https://github.com/mmy-lana/kanban-board-dnd.git
+   cd kanban-board-dnd
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Start development server**:
+   ```bash
+   npm run dev
+   ```
+
+4. **Build for production**:
+   ```bash
+   npm run build
+   ```
+
+---
