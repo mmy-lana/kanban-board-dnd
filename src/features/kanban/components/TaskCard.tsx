@@ -48,7 +48,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({ task, index, onDelete }) => 
                 <button
                   type="button"
                   onClick={() => onDelete(task.id)}
-                  className="opacity-0 group-hover:opacity-100 transition-opacity p-1 text-gray-400 hover:text-red-600 rounded cursor-pointer"
+                  className="opacity-0 group-hover:opacity-100 transition-opacity p-1.5 text-gray-400 hover:text-red-600 rounded cursor-pointer"
                   title="Delete task"
                 >
                   <Trash2 className="w-3.5 h-3.5" />

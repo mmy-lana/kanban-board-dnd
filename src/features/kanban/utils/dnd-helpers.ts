@@ -1,4 +1,4 @@
-import type { BoardData, ColumnType } from '../types';
+import type { BoardData, ColumnType, Priority, Task } from '../types';
 
 /**
  * Reorders items within the same array index range.
@@ -35,6 +35,66 @@ export function moveTaskBetweenColumns(
       taskIds: newDestinationTaskIds,
     },
   };
+}
+
+const PRIORITIES: readonly Priority[] = ['low', 'medium', 'high', 'urgent'];
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isTask(value: unknown): value is Task {
+  if (!isRecord(value)) return false;
+  if (typeof value.id !== 'string') return false;
+  if (typeof value.title !== 'string') return false;
+  if (value.description !== undefined && typeof value.description !== 'string') return false;
+  if (typeof value.priority !== 'string' || !PRIORITIES.includes(value.priority as Priority)) return false;
+  if (!Array.isArray(value.tags) || value.tags.some((tag) => typeof tag !== 'string')) return false;
+  if (typeof value.columnId !== 'string') return false;
+  if (typeof value.createdAt !== 'string') return false;
+  return true;
+}
+
+function isColumn(value: unknown): value is ColumnType {
+  if (!isRecord(value)) return false;
+  return (
+    typeof value.id === 'string' &&
+    typeof value.title === 'string' &&
+    Array.isArray(value.taskIds) &&
+    value.taskIds.every((taskId) => typeof taskId === 'string')
+  );
+}
+
+/**
+ * Schema validation for imported / persisted board data.
+ * Checks the structural shape of tasks, columns and columnOrder,
+ * plus referential integrity between them.
+ */
+export function isValidBoardData(value: unknown): value is BoardData {
+  if (!isRecord(value)) return false;
+
+  const { tasks, columns, columnOrder } = value;
+  if (!isRecord(tasks) || !isRecord(columns)) return false;
+  if (!Array.isArray(columnOrder) || columnOrder.some((id) => typeof id !== 'string')) return false;
+
+  // columnOrder must reference every column exactly once
+  if (new Set(columnOrder).size !== columnOrder.length) return false;
+  if (columnOrder.some((id) => !(id in columns))) return false;
+  if (Object.keys(columns).some((id) => !columnOrder.includes(id))) return false;
+
+  for (const [id, task] of Object.entries(tasks)) {
+    if (!isTask(task) || task.id !== id) return false;
+    const column = columns[task.columnId];
+    if (!isColumn(column) || !column.taskIds.includes(id)) return false;
+  }
+
+  for (const [id, column] of Object.entries(columns)) {
+    if (!isColumn(column) || column.id !== id) return false;
+    if (new Set(column.taskIds).size !== column.taskIds.length) return false;
+    if (column.taskIds.some((taskId) => !(taskId in tasks))) return false;
+  }
+
+  return true;
 }
 
 /**

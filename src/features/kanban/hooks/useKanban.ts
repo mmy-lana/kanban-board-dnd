@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { DropResult } from '@hello-pangea/dnd';
 import type { BoardData, Priority, Task } from '../types';
-import { initialBoardData, moveTaskBetweenColumns, reorderList } from '../utils/dnd-helpers';
+import { initialBoardData, isValidBoardData, moveTaskBetweenColumns, reorderList } from '../utils/dnd-helpers';
 
 const LOCAL_STORAGE_KEY = 'kanban_board_state_v1';
 
@@ -10,7 +10,8 @@ export function useKanban() {
     const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const parsed: unknown = JSON.parse(saved);
+        return isValidBoardData(parsed) ? parsed : initialBoardData;
       } catch {
         return initialBoardData;
       }
@@ -167,13 +168,11 @@ export function useKanban() {
     downloadAnchor.remove();
   };
 
-  const importBoardData = (importedData: BoardData) => {
-    if (importedData && importedData.columns && importedData.tasks && importedData.columnOrder) {
-      setBoard(importedData);
-      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(importedData));
-      return true;
-    }
-    return false;
+  const importBoardData = (importedData: unknown) => {
+    if (!isValidBoardData(importedData)) return false;
+    setBoard(importedData);
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(importedData));
+    return true;
   };
 
   return {

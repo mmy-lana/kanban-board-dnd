@@ -117,17 +117,20 @@ export const Column: React.FC<ColumnProps> = ({
             {isAddingTask ? (
               <form onSubmit={handleCreateTask} className="bg-white p-2.5 rounded-lg border border-slate-200 shadow-xs flex flex-col gap-2">
                 <Input
+                  aria-label="Task title"
                   placeholder="Task title..."
                   value={taskTitle}
                   onChange={(e) => setTaskTitle(e.target.value)}
                   autoFocus
                 />
                 <Input
+                  aria-label="Task description"
                   placeholder="Description (optional)"
                   value={taskDesc}
                   onChange={(e) => setTaskDesc(e.target.value)}
                 />
                 <select
+                  aria-label="Task priority"
                   value={taskPriority}
                   onChange={(e) => setTaskPriority(e.target.value as Priority)}
                   className="text-xs rounded border border-gray-300 p-1.5 text-[#172b4d]"
@@ -145,6 +148,7 @@ export const Column: React.FC<ColumnProps> = ({
                     type="button"
                     size="icon"
                     variant="ghost"
+                    aria-label="Cancel adding card"
                     onClick={() => setIsAddingTask(false)}
                   >
                     <X className="w-4 h-4" />

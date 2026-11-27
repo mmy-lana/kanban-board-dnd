@@ -72,3 +72,7 @@ This project is intentionally designed **local-first and serverless**:
    ```
 
 ---
+
+## 📄 License
+
+MIT — see [LICENSE](LICENSE) for details.

@@ -23,8 +23,8 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-[#0079bf] font-sans antialiased text-[#172b4d]">
       {/* Primary Navigation Bar */}
       <header className="h-12 bg-[#0052cc] px-4 flex items-center justify-between border-b border-white/10 text-white shrink-0 relative z-40">
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2 font-bold text-base tracking-wide select-none">
+        <div className="flex items-center gap-4 shrink-0">
+          <div className="flex items-center gap-2 font-bold text-base tracking-wide select-none whitespace-nowrap">
             <Kanban className="w-5 h-5 text-sky-200" />
             <span>Agile Kanban</span>
           </div>
@@ -111,17 +111,18 @@ export default function App() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-2">
-          <div className="w-44 lg:w-64">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="w-44 lg:w-64 min-w-0">
             <Input
+              aria-label="Search tasks"
               placeholder="Search tasks..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               leftIcon={<Search className="w-3.5 h-3.5" />}
-              className="h-8 text-xs bg-white/20 border-transparent text-white placeholder-sky-100 focus:bg-white focus:text-[#172b4d] focus:placeholder-gray-400"
+              className="h-8 min-w-0 text-xs bg-white/20 border-transparent text-white placeholder-sky-100 focus:bg-white focus:text-[#172b4d] focus:placeholder-gray-400"
             />
           </div>
-          <Button variant="ghost" size="icon" className="text-white hover:bg-white/20 h-8 w-8">
+          <Button variant="ghost" size="icon" aria-label="Notifications" className="text-white hover:bg-white/20 h-8 w-8">
             <Bell className="w-4 h-4" />
           </Button>
           <div className="w-7 h-7 rounded-full bg-sky-200 text-[#0052cc] flex items-center justify-center font-bold text-xs border border-white/40 cursor-pointer select-none">

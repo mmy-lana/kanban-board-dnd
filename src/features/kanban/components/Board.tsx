@@ -69,6 +69,7 @@ export const Board: React.FC<BoardProps> = ({ searchQuery = '' }) => {
             ref={fileInputRef}
             onChange={handleFileUpload}
             accept=".json"
+            aria-label="Import checkpoint file"
             className="hidden"
           />
           <Button
@@ -164,6 +165,7 @@ export const Board: React.FC<BoardProps> = ({ searchQuery = '' }) => {
                     className="bg-[#f4f5f7] p-3 rounded-xl border border-slate-200 flex flex-col gap-2"
                   >
                     <Input
+                      aria-label="Column title"
                       placeholder="Enter column title..."
                       value={newColumnTitle}
                       onChange={(e) => setNewColumnTitle(e.target.value)}
